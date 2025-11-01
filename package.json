@@ -1,0 +1,73 @@
+{
+  "name": "soar-system",
+  "version": "1.0.0",
+  "description": "AI-assisted Security Orchestration, Automation & Response System",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node start-soar.js",
+    "dev": "nodemon start-soar.js",
+    "test": "jest",
+    "lint": "eslint src/**/*.js",
+    "demo": "node examples/demo.js",
+    "cli": "node cli.js",
+    "verify": "node verify-system.js",
+    "test:full": "node test-full-system.js",
+    "logs:generate": "node examples/log-generator.js",
+    "logs:generate:suspicious": "node examples/log-generator.js --suspicious",
+    "threats:simulate": "node examples/threat-feed-simulator.js",
+    "docker:build": "docker build -t soar-system .",
+    "docker:run": "docker run -p 3001:3001 -v $(pwd)/logs:/app/logs -v $(pwd)/config:/app/config soar-system",
+    "docker:compose:up": "docker-compose up -d",
+    "docker:compose:down": "docker-compose down",
+    "start:all": "node start-all.js",
+    "start:combined": "node start-combined.js",
+    "start:bot": "node index.js",
+    "start:soar": "node src/main.js"
+  },
+  "bin": {
+    "soar": "./cli.js"
+  },
+  "keywords": [
+    "security",
+    "soar",
+    "siem",
+    "orchestration",
+    "automation",
+    "response",
+    "threat",
+    "detection",
+    "ai"
+  ],
+  "author": "RDLuttu",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.0",
+    "bcrypt": "^5.1.1",
+    "discord.js": "^14.14.1",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "jsonwebtoken": "^9.0.2",
+    "node-cron": "^3.0.3",
+    "pino": "^8.16.0",
+    "pino-pretty": "^10.3.1",
+    "socket.io": "^4.7.2",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.52.0",
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/soar-system.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/soar-system/issues"
+  },
+  "homepage": "https://github.com/your-username/soar-system#readme"
+}

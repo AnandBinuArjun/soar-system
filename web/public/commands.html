@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bot Commands - Advanced Discord Bot</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+  <style>
+    /* Theme Switcher Styles */
+    .theme-switcher {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+    
+    .theme-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--border-color);
+      cursor: pointer;
+      margin: 5px;
+      transition: all 0.3s ease;
+    }
+    
+    .theme-btn:hover {
+      transform: scale(1.1);
+    }
+    
+    .theme-btn.active {
+      border-color: var(--accent-blue-light);
+      box-shadow: 0 0 10px var(--accent-blue-light);
+    }
+    
+    .dark-theme-btn {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+    }
+    
+    .light-theme-btn {
+      background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    }
+    
+    .blue-theme-btn {
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    }
+    
+    /* Light Theme Overrides */
+    [data-theme="light"] {
+      --primary-bg: #f1f5f9;
+      --secondary-bg: #ffffff;
+      --text-color: #1e293b;
+      --text-secondary: #64748b;
+      --border-color: #cbd5e1;
+      --card-bg: #ffffff;
+      --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    [data-theme="light"] body {
+      background-color: var(--primary-bg);
+      color: var(--text-color);
+    }
+    
+    [data-theme="light"] .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    [data-theme="light"] .navbar-brand {
+      color: #3b82f6 !important;
+    }
+    
+    [data-theme="light"] .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--card-shadow);
+    }
+    
+    [data-theme="light"] .footer {
+      background: rgba(255, 255, 255, 0.95);
+      border-top: 1px solid var(--border-color);
+    }
+    
+    /* Blue Theme Overrides */
+    [data-theme="blue"] {
+      --primary-bg: #0c4a6e;
+      --secondary-bg: #0369a1;
+      --text-color: #f0f9ff;
+      --text-secondary: #bae6fd;
+      --border-color: #38bdf8;
+      --card-bg: #075985;
+      --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+    
+    [data-theme="blue"] body {
+      background-color: var(--primary-bg);
+      color: var(--text-color);
+    }
+    
+    [data-theme="blue"] .navbar {
+      background: rgba(3, 105, 161, 0.95);
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    [data-theme="blue"] .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--card-shadow);
+    }
+    
+    [data-theme="blue"] .footer {
+      background: rgba(3, 105, 161, 0.95);
+      border-top: 1px solid var(--border-color);
+    }
+  </style>
+</head>
+<body>
+  <!-- Theme Switcher -->
+  <div class="theme-switcher">
+    <div class="d-flex flex-column">
+      <div class="theme-btn dark-theme-btn active" data-theme="dark" title="Dark Theme"></div>
+      <div class="theme-btn light-theme-btn" data-theme="light" title="Light Theme"></div>
+      <div class="theme-btn blue-theme-btn" data-theme="blue" title="Blue Theme"></div>
+    </div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="fas fa-robot me-2"></i>Advanced Discord Bot
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="dashboard.html"><i class="fas fa-tachometer-alt me-1"></i> Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="commands.html"><i class="fas fa-terminal me-1"></i> Commands</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="moderation.html"><i class="fas fa-gavel me-1"></i> Moderation</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="settings.html"><i class="fas fa-cog me-1"></i> Settings</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="dashboard-header fade-in">
+      <h1><i class="fas fa-terminal me-3"></i>Bot Commands</h1>
+      <p class="lead">Browse and manage all available bot commands.</p>
+    </div>
+    
+    <div class="card fade-in">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h2><i class="fas fa-list me-2"></i>Command List</h2>
+        <div>
+          <button class="btn btn-outline-primary btn-sm me-2" id="refresh-btn">
+            <i class="fas fa-sync-alt me-1"></i>Refresh
+          </button>
+          <button class="btn btn-primary btn-sm">
+            <i class="fas fa-plus me-1"></i>Add Command
+          </button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Command</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Permissions</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="commands-table">
+              <tr>
+                <td colspan="6" class="text-center">Loading commands...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="card fade-in">
+      <div class="card-header">
+        <h2><i class="fas fa-rocket me-2"></i>Quick Actions</h2>
+      </div>
+      <div class="card-body">
+        <div class="d-flex flex-wrap gap-3">
+          <a href="index.html" class="btn btn-primary"><i class="fas fa-home me-2"></i>Home</a>
+          <a href="dashboard.html" class="btn btn-outline-primary"><i class="fas fa-tachometer-alt me-2"></i>View Dashboard</a>
+          <a href="soar-example.html" class="btn btn-outline-primary"><i class="fas fa-shield-virus me-2"></i>SOAR System</a>
+          <a href="settings.html" class="btn btn-outline-primary"><i class="fas fa-cog me-2"></i>Configure Bot</a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Security Commands -->
+    <div class="card fade-in">
+      <div class="card-header">
+        <h2><i class="fas fa-shield-alt me-2"></i>Security Commands</h2>
+      </div>
+      <div class="card-body">
+        <div class="content-block">
+          <p class="lead">Specialized commands for security operations and threat management.</p>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Command</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Permissions</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="security-commands-table">
+              <tr>
+                <td colspan="6" class="text-center">Loading security commands...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer mt-5 py-5 bg-dark text-light">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4 mb-md-0">
+          <h5><i class="fas fa-robot me-2"></i>Advanced Discord Bot</h5>
+          <p class="text-muted">A powerful bot with security, automation, and monitoring capabilities.</p>
+          <div class="d-flex gap-3 mt-3">
+            <a href="#" class="text-muted"><i class="fab fa-github"></i></a>
+            <a href="#" class="text-muted"><i class="fab fa-discord"></i></a>
+            <a href="#" class="text-muted"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="col-md-2 mb-4 mb-md-0">
+          <h6>Quick Links</h6>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="text-muted">Home</a></li>
+            <li><a href="dashboard.html" class="text-muted">Dashboard</a></li>
+            <li><a href="commands.html" class="text-muted">Commands</a></li>
+            <li><a href="#" class="text-muted">SOAR</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2 mb-4 mb-md-0">
+          <h6>Features</h6>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-muted">Threat Detection</a></li>
+            <li><a href="#" class="text-muted">Phishing Defense</a></li>
+            <li><a href="#" class="text-muted">SOC Automation</a></li>
+            <li><a href="commands.html" class="text-muted">Commands</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h6>Subscribe to Updates</h6>
+          <p class="text-muted">Get notified about new features and security updates.</p>
+          <div class="input-group">
+            <input type="email" class="form-control" placeholder="Your email">
+            <button class="btn btn-outline-primary" type="button">Subscribe</button>
+          </div>
+        </div>
+      </div>
+      <hr class="my-4">
+      <div class="text-center text-muted">
+        <span>Advanced Discord Bot Dashboard &copy; 2025</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Theme Switcher Functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const themeButtons = document.querySelectorAll('.theme-btn');
+      const htmlElement = document.documentElement;
+      
+      // Check for saved theme preference
+      const savedTheme = localStorage.getItem('preferred-theme') || 'dark';
+      setTheme(savedTheme);
+      
+      // Set active button
+      themeButtons.forEach(btn => {
+        if (btn.dataset.theme === savedTheme) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+      
+      // Add event listeners to theme buttons
+      themeButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const theme = this.dataset.theme;
+          setTheme(theme);
+          
+          // Update active button
+          themeButtons.forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.theme === theme);
+          });
+          
+          // Save preference
+          localStorage.setItem('preferred-theme', theme);
+        });
+      });
+      
+      function setTheme(theme) {
+        htmlElement.setAttribute('data-theme', theme);
+      }
+      
+      // Add fade-in animation to elements
+      const fadeElements = document.querySelectorAll('.fade-in');
+      fadeElements.forEach((el, index) => {
+        setTimeout(() => {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        }, 100 * index);
+      });
+      
+      // Fetch commands data
+      fetchCommands();
+      
+      // Add event listener to refresh button
+      document.getElementById('refresh-btn').addEventListener('click', fetchCommands);
+    });
+    
+    // Fetch commands data
+    async function fetchCommands() {
+      try {
+        // Show loading state
+        document.getElementById('commands-table').innerHTML = '<tr><td colspan="6" class="text-center">Loading commands...</td></tr>';
+        document.getElementById('security-commands-table').innerHTML = '<tr><td colspan="6" class="text-center">Loading security commands...</td></tr>';
+        
+        // Simulate fetching commands (in a real implementation, this would come from the bot)
+        const commands = [
+          { command: '/help', description: 'Display help information', category: 'Utility', permissions: 'Everyone', status: 'Active' },
+          { command: '/ban', description: 'Ban a user from the server', category: 'Moderation', permissions: 'Ban Members', status: 'Active' },
+          { command: '/kick', description: 'Kick a user from the server', category: 'Moderation', permissions: 'Kick Members', status: 'Active' },
+          { command: '/warn', description: 'Warn a user', category: 'Moderation', permissions: 'Moderate Members', status: 'Active' },
+          { command: '/mute', description: 'Mute a user', category: 'Moderation', permissions: 'Moderate Members', status: 'Active' },
+          { command: '/ticket', description: 'Create a support ticket', category: 'Support', permissions: 'Everyone', status: 'Active' },
+          { command: '/rank', description: 'Check your rank and XP', category: 'Leveling', permissions: 'Everyone', status: 'Active' },
+          { command: '/leaderboard', description: 'View server leaderboard', category: 'Leveling', permissions: 'Everyone', status: 'Active' }
+        ];
+        
+        const securityCommands = [
+          { command: '/scan server', description: 'Scan server for vulnerabilities', category: 'Security', permissions: 'Administrator', status: 'Active' },
+          { command: '/scan network', description: 'Scan network for threats', category: 'Security', permissions: 'Administrator', status: 'Active' },
+          { command: '/block ip', description: 'Block an IP address', category: 'Security', permissions: 'Administrator', status: 'Active' },
+          { command: '/disable user', description: 'Disable a user account', category: 'Security', permissions: 'Administrator', status: 'Active' },
+          { command: '/report incidents', description: 'Generate incident report', category: 'Security', permissions: 'Administrator', status: 'Active' }
+        ];
+        
+        // Update commands table
+        const commandsTable = document.getElementById('commands-table');
+        commandsTable.innerHTML = '';
+        commands.forEach(cmd => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${cmd.command}</td>
+            <td>${cmd.description}</td>
+            <td>${cmd.category}</td>
+            <td>${cmd.permissions}</td>
+            <td><span class="badge bg-success">${cmd.status}</span></td>
+            <td>
+              <button class="btn btn-sm btn-outline-primary me-1">Edit</button>
+              <button class="btn btn-sm btn-outline-danger">Disable</button>
+            </td>
+          `;
+          commandsTable.appendChild(tr);
+        });
+        
+        // Update security commands table
+        const securityCommandsTable = document.getElementById('security-commands-table');
+        securityCommandsTable.innerHTML = '';
+        securityCommands.forEach(cmd => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${cmd.command}</td>
+            <td>${cmd.description}</td>
+            <td>${cmd.category}</td>
+            <td>${cmd.permissions}</td>
+            <td><span class="badge bg-success">${cmd.status}</span></td>
+            <td>
+              <button class="btn btn-sm btn-outline-primary me-1">Edit</button>
+              <button class="btn btn-sm btn-outline-danger">Disable</button>
+            </td>
+          `;
+          securityCommandsTable.appendChild(tr);
+        });
+      } catch (error) {
+        console.error('Failed to fetch commands:', error);
+        // Show error state
+        document.getElementById('commands-table').innerHTML = '<tr><td colspan="6" class="text-center">Error loading commands</td></tr>';
+        document.getElementById('security-commands-table').innerHTML = '<tr><td colspan="6" class="text-center">Error loading security commands</td></tr>';
+      }
+    }
+  </script>
+</body>
+</html>

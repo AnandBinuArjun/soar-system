@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Advanced Discord Bot</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+  <style>
+    /* Theme Switcher Styles */
+    .theme-switcher {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+    
+    .theme-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--border-color);
+      cursor: pointer;
+      margin: 5px;
+      transition: all 0.3s ease;
+    }
+    
+    .theme-btn:hover {
+      transform: scale(1.1);
+    }
+    
+    .theme-btn.active {
+      border-color: var(--accent-blue-light);
+      box-shadow: 0 0 10px var(--accent-blue-light);
+    }
+    
+    .dark-theme-btn {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+    }
+    
+    .light-theme-btn {
+      background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    }
+    
+    .blue-theme-btn {
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    }
+    
+    /* Light Theme Overrides */
+    [data-theme="light"] {
+      --primary-bg: #f1f5f9;
+      --secondary-bg: #ffffff;
+      --text-color: #1e293b;
+      --text-secondary: #64748b;
+      --border-color: #cbd5e1;
+      --card-bg: #ffffff;
+      --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    [data-theme="light"] body {
+      background-color: var(--primary-bg);
+      color: var(--text-color);
+    }
+    
+    [data-theme="light"] .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    [data-theme="light"] .navbar-brand {
+      color: #3b82f6 !important;
+    }
+    
+    [data-theme="light"] .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--card-shadow);
+    }
+    
+    [data-theme="light"] .footer {
+      background: rgba(255, 255, 255, 0.95);
+      border-top: 1px solid var(--border-color);
+    }
+    
+    /* Blue Theme Overrides */
+    [data-theme="blue"] {
+      --primary-bg: #0c4a6e;
+      --secondary-bg: #0369a1;
+      --text-color: #f0f9ff;
+      --text-secondary: #bae6fd;
+      --border-color: #38bdf8;
+      --card-bg: #075985;
+      --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+    
+    [data-theme="blue"] body {
+      background-color: var(--primary-bg);
+      color: var(--text-color);
+    }
+    
+    [data-theme="blue"] .navbar {
+      background: rgba(3, 105, 161, 0.95);
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    [data-theme="blue"] .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--card-shadow);
+    }
+    
+    [data-theme="blue"] .footer {
+      background: rgba(3, 105, 161, 0.95);
+      border-top: 1px solid var(--border-color);
+    }
+  </style>
+</head>
+<body>
+  <!-- Theme Switcher -->
+  <div class="theme-switcher">
+    <div class="d-flex flex-column">
+      <div class="theme-btn dark-theme-btn active" data-theme="dark" title="Dark Theme"></div>
+      <div class="theme-btn light-theme-btn" data-theme="light" title="Light Theme"></div>
+      <div class="theme-btn blue-theme-btn" data-theme="blue" title="Blue Theme"></div>
+    </div>
+  </div>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="fas fa-robot me-2"></i>Advanced Discord Bot
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html"><i class="fas fa-home me-1"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="dashboard.html"><i class="fas fa-tachometer-alt me-1"></i> Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="commands.html"><i class="fas fa-terminal me-1"></i> Commands</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="moderation.html"><i class="fas fa-gavel me-1"></i> Moderation</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="settings.html"><i class="fas fa-cog me-1"></i> Settings</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="dashboard-header fade-in">
+      <h1><i class="fas fa-robot me-3"></i>Advanced Discord Bot</h1>
+      <p class="lead">A powerful security and automation solution with AI-powered threat detection, phishing defense, and SOC automation capabilities.</p>
+    </div>
+
+    <!-- Feature Stats -->
+    <div class="stats-grid fade-in">
+      <div class="stat-card hover-lift">
+        <h3><i class="fas fa-server me-2"></i> Servers</h3>
+        <p id="server-count">Loading...</p>
+      </div>
+      <div class="stat-card hover-lift">
+        <h3><i class="fas fa-users me-2"></i> Users</h3>
+        <p id="user-count">Loading...</p>
+      </div>
+      <div class="stat-card hover-lift">
+        <h3><i class="fas fa-terminal me-2"></i> Commands</h3>
+        <p id="command-count">Loading...</p>
+      </div>
+      <div class="stat-card hover-lift">
+        <h3><i class="fas fa-clock me-2"></i> Uptime</h3>
+        <p id="uptime">Loading...</p>
+      </div>
+    </div>
+
+    <!-- Core Features -->
+    <div class="features-section fade-in">
+      <h2><i class="fas fa-star me-2"></i>Core Features</h2>
+      <div class="features-grid">
+        <div class="feature-card security">
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>✅ Threat Detection</h3>
+          <div class="content-block">
+            <p>Advanced threat detection using rule-based analysis, anomaly detection, malware scanning, and UEBA for insider threat identification.</p>
+          </div>
+        </div>
+        <div class="feature-card security">
+          <div class="feature-icon">
+            <i class="fas fa-envelope-open-text"></i>
+          </div>
+          <h3>✅ Phishing Defense</h3>
+          <div class="content-block">
+            <p>Sophisticated phishing protection with NLP analysis, URL reputation checking, and behavioral pattern recognition.</p>
+          </div>
+        </div>
+        <div class="feature-card automation">
+          <div class="feature-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3>✅ SOC Automation</h3>
+          <div class="content-block">
+            <p>Automated security operations including playbook execution, firewall integration, and incident response workflows.</p>
+          </div>
+        </div>
+        <div class="feature-card ai">
+          <div class="feature-icon">
+            <i class="fas fa-brain"></i>
+          </div>
+          <h3>🤖 AI Intelligence</h3>
+          <div class="content-block">
+            <p>Natural language processing, incident summarization, and AI-generated response playbooks for intelligent security operations.</p>
+          </div>
+        </div>
+        <div class="feature-card monitoring">
+          <div class="feature-icon">
+            <i class="fas fa-search"></i>
+          </div>
+          <h3>🔍 Monitoring</h3>
+          <div class="content-block">
+            <p>Real-time monitoring of logs, network traffic, email systems, and dark web sources for comprehensive threat visibility.</p>
+          </div>
+        </div>
+        <div class="feature-card monitoring">
+          <div class="feature-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3>📊 Analytics</h3>
+          <div class="content-block">
+            <p>Advanced analytics and reporting with attack graph visualization, threat distribution charts, and performance metrics.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- System Status -->
+    <div class="card fade-in">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h2><i class="fas fa-heartbeat me-2"></i>System Status</h2>
+        <span class="badge bg-success"><i class="fas fa-check-circle me-1"></i> All Systems Operational</span>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="content-section">
+              <h5>Security Modules</h5>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item bg-transparent border-0 d-flex justify-content-between align-items-center">
+                  <span>Threat Detection</span>
+                  <span class="badge bg-success">Active</span>
+                </li>
+                <li class="list-group-item bg-transparent border-0 d-flex justify-content-between align-items-center">
+                  <span>Phishing Defense</span>
+                  <span class="badge bg-success">Active</span>
+                </li>
+                <li class="list-group-item bg-transparent border-0 d-flex justify-content-between align-items-center">
+                  <span>SOC Automation</span>
+                  <span class="badge bg-success">Active</span>
+                </li>
+                <li class="list-group-item bg-transparent border-0 d-flex justify-content-between align-items-center">
+                  <span>UEBA Analytics</span>
+                  <span class="badge bg-success">Active</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="content-section">
+              <h5>System Components</h5>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item bg-transparent border-0 d-flex justify-content-between align-items-center">
+                  <span>Data Collectors</span>
+                  <span class="badge bg-success">6 Active</span>
+                </li>
+                <li class="list-group-item bg-transparent border-0 d-flex justify-content-between align-items-center">
+                  <span>Threat Detectors</span>
+                  <span class="badge bg-success">5 Active</span>
+                </li>
+                <li class="list-group-item bg-transparent border-0 d-flex justify-content-between align-items-center">
+                  <span>AI Modules</span>
+                  <span class="badge bg-success">4 Active</span>
+                </li>
+                <li class="list-group-item bg-transparent border-0 d-flex justify-content-between align-items-center">
+                  <span>Responders</span>
+                  <span class="badge bg-success">5 Active</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card fade-in">
+      <div class="card-header">
+        <h2><i class="fas fa-rocket me-2"></i>Quick Actions</h2>
+      </div>
+      <div class="card-body">
+        <div class="d-flex flex-wrap gap-3">
+          <a href="dashboard.html" class="btn btn-primary"><i class="fas fa-tachometer-alt me-2"></i>View Dashboard</a>
+          <a href="soar-example.html" class="btn btn-outline-primary"><i class="fas fa-shield-virus me-2"></i>SOAR System</a>
+          <a href="commands.html" class="btn btn-outline-primary"><i class="fas fa-terminal me-2"></i>Browse Commands</a>
+          <a href="settings.html" class="btn btn-outline-primary"><i class="fas fa-cog me-2"></i>Configure Bot</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer mt-5 py-5 bg-dark text-light">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4 mb-md-0">
+          <h5><i class="fas fa-robot me-2"></i>Advanced Discord Bot</h5>
+          <p class="text-muted">A powerful bot with security, automation, and monitoring capabilities.</p>
+          <div class="d-flex gap-3 mt-3">
+            <a href="#" class="text-muted"><i class="fab fa-github"></i></a>
+            <a href="#" class="text-muted"><i class="fab fa-discord"></i></a>
+            <a href="#" class="text-muted"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="col-md-2 mb-4 mb-md-0">
+          <h6>Quick Links</h6>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="text-muted">Home</a></li>
+            <li><a href="dashboard.html" class="text-muted">Dashboard</a></li>
+            <li><a href="commands.html" class="text-muted">Commands</a></li>
+            <li><a href="#" class="text-muted">SOAR</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2 mb-4 mb-md-0">
+          <h6>Features</h6>
+          <ul class="list-unstyled">
+            <li><a href="#" class="text-muted">Threat Detection</a></li>
+            <li><a href="#" class="text-muted">Phishing Defense</a></li>
+            <li><a href="#" class="text-muted">SOC Automation</a></li>
+            <li><a href="commands.html" class="text-muted">Commands</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h6>Subscribe to Updates</h6>
+          <p class="text-muted">Get notified about new features and security updates.</p>
+          <div class="input-group">
+            <input type="email" class="form-control" placeholder="Your email">
+            <button class="btn btn-outline-primary" type="button">Subscribe</button>
+          </div>
+        </div>
+      </div>
+      <hr class="my-4">
+      <div class="text-center text-muted">
+        <span>Advanced Discord Bot Dashboard &copy; 2025</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Theme Switcher Functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const themeButtons = document.querySelectorAll('.theme-btn');
+      const htmlElement = document.documentElement;
+      
+      // Check for saved theme preference
+      const savedTheme = localStorage.getItem('preferred-theme') || 'dark';
+      setTheme(savedTheme);
+      
+      // Set active button
+      themeButtons.forEach(btn => {
+        if (btn.dataset.theme === savedTheme) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+      
+      // Add event listeners to theme buttons
+      themeButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const theme = this.dataset.theme;
+          setTheme(theme);
+          
+          // Update active button
+          themeButtons.forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.theme === theme);
+          });
+          
+          // Save preference
+          localStorage.setItem('preferred-theme', theme);
+        });
+      });
+      
+      function setTheme(theme) {
+        htmlElement.setAttribute('data-theme', theme);
+      }
+      
+      // Add fade-in animation to elements
+      const fadeElements = document.querySelectorAll('.fade-in');
+      fadeElements.forEach((el, index) => {
+        setTimeout(() => {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        }, 100 * index);
+      });
+      
+      // Fetch real-time stats
+      fetchStats();
+      
+      // Refresh stats every 30 seconds
+      setInterval(fetchStats, 30000);
+    });
+    
+    // Fetch real-time statistics
+    async function fetchStats() {
+      try {
+        const response = await fetch('/api/stats');
+        const data = await response.json();
+        
+        // Update stats
+        document.getElementById('server-count').textContent = data.guilds;
+        document.getElementById('user-count').textContent = data.users.toLocaleString();
+        document.getElementById('command-count').textContent = data.commands;
+        
+        // Format uptime
+        const uptimeSeconds = data.uptime;
+        const hours = Math.floor(uptimeSeconds / 3600);
+        const minutes = Math.floor((uptimeSeconds % 3600) / 60);
+        document.getElementById('uptime').textContent = `${hours}h ${minutes}m`;
+      } catch (error) {
+        console.error('Failed to fetch stats:', error);
+        // Show error state
+        document.getElementById('server-count').textContent = 'Error';
+        document.getElementById('user-count').textContent = 'Error';
+        document.getElementById('command-count').textContent = 'Error';
+        document.getElementById('uptime').textContent = 'Error';
+      }
+    }
+  </script>
+</body>
+</html>

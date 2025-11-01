@@ -1,0 +1,166 @@
+{
+  "collectors": {
+    "log": {
+      "enabled": true,
+      "sources": [
+        {
+          "name": "syslog-server",
+          "type": "syslog",
+          "host": "localhost",
+          "port": 514
+        },
+        {
+          "name": "windows-events",
+          "type": "api",
+          "endpoint": "http://localhost:8080/events",
+          "headers": {
+            "Authorization": "Bearer secret-token"
+          }
+        }
+      ]
+    },
+    "email": {
+      "enabled": true,
+      "imap": {
+        "host": "imap.example.com",
+        "port": 993,
+        "user": "security@example.com",
+        "password": "email-password",
+        "tls": true
+      }
+    },
+    "threatFeed": {
+      "enabled": true,
+      "sources": ["virustotal", "abuseipdb", "otx"],
+      "virustotal": {
+        "apiKey": "vt-api-key",
+        "pollingInterval": 300
+      },
+      "abuseipdb": {
+        "apiKey": "abuseipdb-api-key",
+        "pollingInterval": 300
+      },
+      "otx": {
+        "apiKey": "otx-api-key",
+        "pollingInterval": 3600
+      }
+    },
+    "network": {
+      "enabled": true,
+      "interfaces": ["eth0", "wlan0"]
+    },
+    "darkWeb": {
+      "enabled": true,
+      "sources": ["pastebin", "darknet forums", "social media"],
+      "keywords": ["company.com", "credentials", "password"]
+    },
+    "honeypot": {
+      "enabled": true,
+      "configs": [
+        {
+          "name": "ssh-honeypot-01",
+          "type": "ssh",
+          "host": "192.168.1.100",
+          "port": 22
+        },
+        {
+          "name": "http-honeypot-01",
+          "type": "http",
+          "host": "192.168.1.101",
+          "port": 80
+        }
+      ]
+    }
+  },
+  "detectors": {
+    "ruleBased": {
+      "enabled": true
+    },
+    "anomaly": {
+      "enabled": true
+    },
+    "malware": {
+      "enabled": true
+    },
+    "phishing": {
+      "enabled": true
+    },
+    "ueba": {
+      "enabled": true
+    }
+  },
+  "ai": {
+    "commandParser": {
+      "enabled": true
+    },
+    "incidentSummarizer": {
+      "enabled": true
+    },
+    "playbookGenerator": {
+      "enabled": true
+    },
+    "reportGenerator": {
+      "enabled": true
+    }
+  },
+  "responders": {
+    "playbookRunner": {
+      "enabled": true
+    },
+    "firewall": {
+      "enabled": true,
+      "apiUrl": "http://firewall-api.example.com",
+      "apiKey": "firewall-api-key"
+    },
+    "userActions": {
+      "enabled": true,
+      "apiUrl": "http://idm-api.example.com",
+      "apiKey": "idm-api-key"
+    },
+    "notifier": {
+      "enabled": true,
+      "slack": {
+        "enabled": true,
+        "webhookUrl": "https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK"
+      },
+      "discord": {
+        "enabled": false,
+        "webhookUrl": ""
+      },
+      "email": {
+        "enabled": true,
+        "smtpServer": "smtp.example.com",
+        "port": 587,
+        "user": "alerts@example.com",
+        "password": "email-password",
+        "recipient": "security-team@example.com"
+      },
+      "sms": {
+        "enabled": false,
+        "apiKey": "",
+        "recipient": ""
+      }
+    },
+    "ticketManager": {
+      "enabled": true,
+      "apiUrl": "http://jira.example.com/rest/api/2",
+      "apiKey": "jira-api-key",
+      "defaultAssignee": "security-team"
+    }
+  },
+  "dashboard": {
+    "enabled": true,
+    "port": 3002,
+    "host": "localhost"
+  },
+  "logging": {
+    "level": "info",
+    "file": "./logs/soar.log"
+  },
+  "scheduling": {
+    "logCollection": "*/5 * * * *",
+    "threatFeedUpdate": "0 */1 * * *",
+    "reportGeneration": "0 9 * * 1",
+    "darkWebMonitoring": "0 */6 * * *"
+  }
+}
